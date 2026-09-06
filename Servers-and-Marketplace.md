@@ -1,5 +1,23 @@
 # Servers and Marketplace
 
+## Runtime versions and repairs
+
+Open a native Minecraft server, then **Advanced → Server software**.
+**Repair current runtime** downloads the exact installed runtime again and
+rebuilds Forge/NeoForge libraries. **Choose version / update build** selects a
+published version of the current software without recreating the server.
+
+Both require confirmation and a full safety backup. Running servers restart and
+roll back the entire backup if startup fails. Stopped servers stay stopped and
+are not startup-tested; use **Backups & restore** if the next start fails.
+Modpacks keep their pinned Minecraft/loader pair and update through the pack
+controls. Custom JARs need a backed-up manual replacement. Unsafe downgrades are
+blocked: restore a matching backup or test a copy in a separate server.
+
+Refreshing does not cancel the background job. See
+[the runtime and recovery guide](https://github.com/Riqqqque/Helix/blob/main/docs/SERVER-RUNTIME.md)
+for compatibility limits and interrupted-job recovery.
+
 For SSH, scripts, and external tools, see
 [Finding and editing a Helix server](https://github.com/Riqqqque/Helix/blob/main/docs/SERVER-AUTOMATION.md).
 It covers exact name/UUID discovery, host file paths, and safe file replacement.
