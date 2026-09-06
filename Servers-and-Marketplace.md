@@ -1,5 +1,12 @@
 # Servers and Marketplace
 
+For SSH, scripts, and external tools, see
+[Finding and editing a Helix server](https://github.com/Riqqqque/Helix/blob/main/docs/SERVER-AUTOMATION.md).
+It covers exact name/UUID discovery, host file paths, and safe file replacement.
+Where the discovery tool is installed, run `sudo helix-servers --json` on the
+Linux host. Otherwise, run the Python script from a trusted Helix checkout as
+described in the guide.
+
 For the native Rust server, see [Pumpkin setup, compatibility, ports, and recovery](Pumpkin).
 
 ## Choosing a game
