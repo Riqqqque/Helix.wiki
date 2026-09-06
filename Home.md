@@ -27,7 +27,7 @@ Helix brings the common jobs for one server into one place:
 - mounted-drive browsing, bounded text editing, recoverable deletion, and
   cancellable largest-file/folder analysis;
 - a native Docker-backed manager for Minecraft (Paper, Purpur, Folia, Leaves,
-  Fabric, Forge, NeoForge, Quilt, Pufferfish, Vanilla, custom JAR), V Rising,
+  Fabric, Forge, NeoForge, Quilt, Pufferfish, Vanilla, Pumpkin, custom JAR), V Rising,
   Valheim, and Terraria;
 - persistent bounded console history, settings with restart guidance, backups,
   a compatibility-aware Modrinth marketplace, and server-safe Modrinth or
@@ -62,6 +62,8 @@ deployment guide. Nothing ships with a demo city or demo server.
 - [Dashboard and Home](https://github.com/Riqqqque/Helix/wiki/Dashboard-and-Home)
 - [Storage and Files](https://github.com/Riqqqque/Helix/wiki/Storage-and-Files)
 - [Servers and Marketplace](https://github.com/Riqqqque/Helix/wiki/Servers-and-Marketplace)
+- [Pumpkin hosting and compatibility](https://github.com/Riqqqque/Helix/wiki/Pumpkin)
+- [Copy a server into Helix](https://github.com/Riqqqque/Helix/wiki/Server-Migration)
 - [Network, Host, and Updates](https://github.com/Riqqqque/Helix/wiki/Network-Host-and-Updates)
 - [Hooks and Terminal](https://github.com/Riqqqque/Helix/wiki/Hooks-and-Terminal)
 - [Architecture](https://github.com/Riqqqque/Helix/wiki/Architecture)
