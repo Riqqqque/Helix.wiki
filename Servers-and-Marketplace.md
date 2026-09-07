@@ -1,5 +1,24 @@
 # Servers and Marketplace
 
+## Saving Minecraft settings
+
+Edit the options, then choose **Save settings**, or **Save & restart** to save
+and activate them. The regular Restart button does not save unsaved form edits.
+The form reloads saved values after restart without dropping new unsaved drafts.
+Use **Discard edits** to reload the saved values yourself.
+
+Helix keeps settings saved on disk from being overwritten during a managed
+shutdown, and checks those settings after startup. If a mod or startup script
+changes a value back, the job names the affected setting. Shutdown versions are
+kept in protected `.bak` files. This checks configuration files, not whether
+every plugin or mod respects every setting during gameplay.
+
+**Allow flight** prevents flight-related kicks; it does not grant flying.
+Pumpkin does not expose Allow flight, idle kick, or spawn protection through its
+current settings API. On Minecraft 1.21.9 and newer, PvP is a game rule: the panel
+shows the Console commands to read or change it rather than an ineffective
+property toggle. Older versions and Pumpkin retain their supported controls.
+
 ## Runtime versions and repairs
 
 Open a native Minecraft server, then **Advanced → Server software**.
