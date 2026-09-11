@@ -7,6 +7,12 @@ and activate them. The regular Restart button does not save unsaved form edits.
 The form reloads saved values after restart without dropping new unsaved drafts.
 Use **Discard edits** to reload the saved values yourself.
 
+After saving, one compact **Settings saved** notice replaces the restart prompts.
+Use **Restart** in the server header when you're ready; saving alone does not
+restart the server. **View changed files** expands the file list and any scan
+limits. Restart badges mark edited fields rather than every setting, and
+**Save & restart** only appears while you have unsaved edits.
+
 Helix keeps settings saved on disk from being overwritten during a managed
 shutdown, and checks those settings after startup. If a mod or startup script
 changes a value back, the job names the affected setting. Shutdown versions are
