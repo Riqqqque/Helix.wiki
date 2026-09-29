@@ -1,58 +1,72 @@
 # Servers and Marketplace
 
-## Saving Minecraft settings
-
-Edit the options, then choose **Save settings**, or **Save & restart** to save
-and activate them. The regular Restart button does not save unsaved form edits.
-The form reloads saved values after restart without dropping new unsaved drafts.
-Use **Discard edits** to reload the saved values yourself.
-
-After saving, one compact **Settings saved** notice replaces the restart prompts.
-Use **Restart** in the server header when you're ready; saving alone does not
-restart the server. **View changed files** expands the file list and any scan
-limits. Restart badges mark edited fields rather than every setting, and
-**Save & restart** only appears while you have unsaved edits.
-
-Helix keeps settings saved on disk from being overwritten during a managed
-shutdown, and checks those settings after startup. If a mod or startup script
-changes a value back, the job names the affected setting. Shutdown versions are
-kept in protected `.bak` files. This checks configuration files, not whether
-every plugin or mod respects every setting during gameplay.
-
-**Allow flight** prevents flight-related kicks; it does not grant flying.
-Pumpkin does not expose Allow flight, idle kick, or spawn protection through its
-current settings API. On Minecraft 1.21.9 and newer, PvP is a game rule: the panel
-shows the Console commands to read or change it rather than an ineffective
-property toggle. Older versions and Pumpkin retain their supported controls.
-
-## Runtime versions and repairs
-
-Open a native Minecraft server, then **Advanced → Server software**.
-**Repair current runtime** downloads the exact installed runtime again and
-rebuilds Forge/NeoForge libraries. **Choose version / update build** selects a
-published version of the current software without recreating the server.
-
-Both require confirmation and a full safety backup. Running servers restart and
-roll back the entire backup if startup fails. Stopped servers stay stopped and
-are not startup-tested; use **Backups & restore** if the next start fails.
-Modpacks keep their pinned Minecraft/loader pair and update through the pack
-controls. Custom JARs need a backed-up manual replacement. Unsafe downgrades are
-blocked: restore a matching backup or test a copy in a separate server.
-
-Refreshing does not cancel the background job. See
-[the runtime and recovery guide](https://github.com/Riqqqque/Helix/blob/main/docs/SERVER-RUNTIME.md)
-for compatibility limits and interrupted-job recovery.
-
 For SSH, scripts, and external tools, see
 [Finding and editing a Helix server](https://github.com/Riqqqque/Helix/blob/main/docs/SERVER-AUTOMATION.md).
-It covers exact name/UUID discovery, host file paths, and safe file replacement.
-Where the discovery tool is installed, run `sudo helix-servers --json` on the
-Linux host. Otherwise, run the Python script from a trusted Helix checkout as
-described in the guide.
+It explains exact name/UUID discovery, host file paths, and safe file replacement
+without exposing server credentials.
 
-For the native Rust server, see [Pumpkin setup, compatibility, ports, and recovery](Pumpkin).
+For the native Rust server, see [Pumpkin setup, compatibility, ports, and recovery](https://github.com/Riqqqque/Helix/wiki/Pumpkin).
 
 ## Choosing a game
+
+**New server** shows every game Helix can run. Minecraft offers Paper, Purpur,
+Folia, Leaves, Pufferfish, Fabric, Quilt, Forge, NeoForge, Vanilla, Pumpkin, a
+modpack, or your own JAR. The other native games are
+[Hytale](https://github.com/Riqqqque/Helix/wiki/Hytale), [Valheim](https://github.com/Riqqqque/Helix/wiki/Valheim), V Rising, Terraria and tModLoader,
+Palworld, Satisfactory, Project Zomboid, 7 Days to Die, Rust, Sons of the Forest,
+Factorio, Don't Starve Together, and Vintage Story. Each runs in its own
+container under its own numeric user and gets ports, settings, console, files,
+and backups that fit that game.
+
+The Servers list only shows filter buttons for games you actually have. A server
+that is stopped shows **Stopped**.
+
+## Minecraft settings
+
+Flip a switch or edit a value, then choose **Save settings** to apply it on the
+next restart, or **Save & restart** to do both. Unsaved edits are not applied by
+the ordinary server Restart button. Helix protects saved settings against
+shutdown rewrites and checks their file values after startup. If a mod or startup
+script overwrites a setting, the job names it instead of reporting success.
+The editor refreshes from the server after restart and keeps unsaved drafts
+during background refreshes. Controls are locked while saving.
+
+**Allow flight** stops flight-related kicks. It does not give Survival players
+a fly ability. Creative mode or a compatible mod/plugin must provide that.
+Pumpkin does not expose this setting through its current settings API.
+Minecraft 1.21.9 and newer use the `pvp` game rule instead of the old property.
+The panel shows Console commands to read or change it without a restart; it does
+not present the ignored property as an effective toggle. Pumpkin keeps its own
+supported PvP configuration.
+Game mode is the default for new players; existing players and world difficulty
+can also be controlled by world data or plugins. File verification is not a
+guarantee that third-party mods respect a setting.
+
+## Server software updates
+
+Open a Minecraft server and choose **Advanced → Server software**. Pick one of
+three choices, tick the confirmation, and start:
+
+- **Update build** installs the newest build of the Minecraft version you already
+  run. Worlds, plugins, mods, and settings stay. If you already have the newest
+  build, Helix says so and changes nothing — no backup, no restart.
+- **Change version** moves to a newer Minecraft version. Check that your plugins
+  and mods support it first. Downgrades are refused because they damage worlds.
+- **Repair files** downloads the exact version and build you have again and
+  rebuilds loader libraries, for a damaged or edited server JAR.
+
+Every choice makes a full backup first. A running server restarts on the new
+files and is checked; if it does not start, Helix restores the backup
+automatically. A stopped server stays stopped, so start it yourself and restore
+from **Backups** if that start fails. The result says exactly what changed.
+
+Pumpkin tracks releases instead of builds, so it offers **Change release** and
+**Repair files**. Modpacks keep their Minecraft and loader versions together and
+update the whole pack from **Check for update**. Custom JARs are replaced by hand
+after a backup. See
+[the full runtime guide](https://github.com/Riqqqque/Helix/blob/main/docs/SERVER-RUNTIME.md).
+
+## Creating servers
 
 New CurseForge and Modrinth modpack servers use the pack's catalog artwork as
 their default icon. Uploaded icons and selected presets take priority. Choose
@@ -210,19 +224,24 @@ auto-purges. This is not an off-host backup.
 
 ## Backups
 
-**Back up now** stops a running server, archives the data folder, then starts it
-again. Restore replaces the live data with that archive.
+**Back up now** stops a running server, archives its data folder, verifies the
+archive, then starts the server again. **Restore** replaces the live data with a
+backup and keeps a safety copy of what it replaced.
 
-You can delete any backup at any time. The default delete moves it to
-**Deleted backups**, where **Undo** puts it back. **Delete forever** (from the
-active list or from trash, after a confirm) removes it from disk.
+**Automatic cleanup** sets how many backups to keep (1–50, or 0 to keep all) and
+how old they may get (1–365 days, or 0 for no limit). After each backup, or when
+you choose **Apply rules now**, extras move to the trash, oldest first. The
+backup that just finished is always kept.
 
-Each server can keep a maximum number of backups (1–50, or 0 for no count
-limit) and/or a maximum age in days (1–365, or 0 for no age limit). After a
-backup, or when you save / apply those rules, extras move to trash oldest first.
-The newest copy from the backup that just finished is kept even if the count
-would otherwise drop it. Trash is not auto-purged; delete forever is always a
-person clicking it.
+Deleting a backup moves it to **Trash**, where **Undo** puts it back and the
+bin deletes it forever. The Trash header shows how many backups it holds and how
+much disk they use, and each entry shows when the backup was originally made.
+Helix warns once the trash passes 20 GiB. **Empty trash** deletes every trashed
+backup for that server after you confirm. Helix never empties the trash on its
+own.
+
+Backups live on the same disk as the server. Copy important worlds somewhere
+else too.
 
 ## Server icons
 
@@ -368,6 +387,34 @@ If AMP already claims a port, choose a free port or change it in AMP first.
 Helix automatically skips AMP-owned ports during allocation and never changes
 AMP instance files. Old router forwards, including AMP forwards, must be changed
 in the router. For Minecraft, enable the whitelist to restrict who can join.
+
+## Ports
+
+Each server's **Overview** has a **Ports** card. The game port is shown with its
+real protocol — TCP for Minecraft Java, UDP (QUIC) for Hytale, UDP for most
+Steam games — and is managed by Helix.
+
+**Add port** opens another port for anything in the server that listens on its
+own, such as a voice chat plugin, a web map, or Bedrock players through Geyser.
+Each extra port is published on the host with the same number inside the
+container, as TCP, UDP, or both. The presets match the server software:
+
+- Paper, Purpur, Folia, Leaves, and Pufferfish offer Simple Voice Chat (UDP
+  24454), BlueMap (TCP 8100), Dynmap (TCP 8123), and Geyser (UDP 19132), with
+  the matching `plugins/` config path.
+- Fabric, Quilt, Forge, and NeoForge offer the mod versions with their
+  `config/` path.
+- Vanilla, Pumpkin, Hytale, and the other games get no Minecraft presets; add the
+  port a mod or tool documents.
+
+**Save ports** recreates the container and restarts the server, so players are
+disconnected for about a minute. The port must be free on the host: if another
+program already uses it, Helix says so instead of failing silently. Remember to
+set the same port in the plugin's own config, and forward it on your router for
+players outside your network.
+
+Ports you add but have not saved stay on the card until you save or discard
+them, even while the page refreshes.
 
 ## Port pools
 

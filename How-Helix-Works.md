@@ -25,7 +25,9 @@ AMP integration is a bridge to a separate loopback AMP API. Helix may show and
 invoke the AMP actions it understands, including idle/sleep versus actually
 online, but AMP remains responsible for its own instances and files. Helix will
 not steal a live AMP game port or rewrite AMP configs; leftover AMP UPnP
-mappings can be removed only after an exact typed confirmation.
+mappings can be removed only after an exact typed confirmation. Copy an existing
+server makes a new native Helix server from a stopped AMP or Pterodactyl world;
+it does not take over the old instance.
 
 The Home page is deliberately modular: widgets can be added, moved, resized,
 renamed, recolored, and removed across multiple exportable layouts without
@@ -50,7 +52,8 @@ public internet exposure, and independently signed Helix keys are not current
 features. Native
 Minecraft create includes Paper, Purpur, Folia, Leaves, Fabric, Forge, NeoForge,
 Quilt, Pufferfish, and Vanilla. Modpack create can use Modrinth `.mrpack` or
-CurseForge `manifest.json` packs (owner API key in Settings → Catalogs) as a
+CurseForge `manifest.json` packs (owner API key in Settings → Catalogs; CurseForge
+also needs this host on a normal ISP IP) as a
 server-safe subset, not a full
 client copy. Valheim and Terraria have native create with file-drop mods.
 Exact selected APT candidates have a guarded explicit path with no rollback
